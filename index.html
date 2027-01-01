@@ -933,59 +933,24 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <textarea id="fpl-input" rows="3" placeholder="FPL 전문을 직접 붙여넣을 수도 있습니다 (선택)"
           class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs mono text-slate-200 focus:outline-none focus:border-sky-500"></textarea>
 
-       <div class="flex gap-2">
-  <button id="btn-apply" class="flex-1 bg-sky-600 hover:bg-sky-500 text-white font-semibold py-2 rounded-xl text-xs">경로 적용 & 노탐 매칭</button>
-  <button id="btn-reset" class="bg-slate-800 hover:bg-slate-700 text-slate-300 py-2 px-3 rounded-xl text-xs border border-slate-700">초기화</button>
-</div>
+        <div class="flex gap-2">
+          <button id="btn-apply" class="flex-1 bg-sky-600 hover:bg-sky-500 text-white font-semibold py-2 rounded-xl text-xs">경로 적용 & 노탐 매칭</button>
+          <button id="btn-reset" class="bg-slate-800 hover:bg-slate-700 text-slate-300 py-2 px-3 rounded-xl text-xs border border-slate-700">초기화</button>
+        </div>
 
-<div id="route-summary" class="bg-slate-950/60 border border-slate-800 rounded-xl p-2.5 text-[11px] text-slate-400 mono whitespace-pre-wrap">경로 정보 없음</div>
-<div id="diag" class="hidden bg-slate-950/60 border border-slate-800 rounded-xl p-2.5 text-[11px] text-slate-300 mono flex flex-col gap-0.5">PDF를 첨부하면 인식 단계별 결과가 표시됩니다.</div>
-
-<!-- [독립 배치] OFP/제출 ATS FPL 비행일자(DOF) 대조 섹션 -->
-<div class="card mb-3 bg-slate-900 border border-slate-700 rounded-xl p-3" id="date-compare-section">
-  <h2 class="text-sm font-bold mb-2 text-cyan-400 flex items-center gap-1.5">📅 비행일자(DOF) 대조 결과 (OFP vs CFL / ATS FPL)</h2>
-  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center bg-slate-950 p-2.5 rounded-lg border border-slate-800 text-xs">
-    <div>
-      <span class="text-slate-400 text-[10px] block">OFP 추출 DOF (Date of Flight):</span>
-      <span id="ofp-dof-value" class="text-sm font-mono font-bold text-amber-300">-</span>
-    </div>
-    <div>
-      <span class="text-slate-400 text-[10px] block">CFL / 제출 FPL 확인 날짜:</span>
-      <span id="cfl-date-value" class="text-sm font-mono font-bold text-sky-300">-</span>
-    </div>
-    <div class="flex items-center gap-2">
-      <span class="text-slate-400 text-[10px] block">대조 상태:</span>
-      <span id="dof-match-status" class="badge-mismatch inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-rose-950 text-rose-300 border border-rose-800">미분석 / 데이터 없음</span>
-    </div>
-  </div>
-</div>
-
-<!-- 기존 OFP / 제출 ATS FPL 경로 대조 영역 -->
-<div id="route-compare" class="hidden rounded-xl border border-violet-700/60 bg-violet-950/20 p-3 flex flex-col gap-2">
-  <div class="flex items-center justify-between gap-2 flex-wrap">
-    <b class="text-sm text-violet-200">⇄ OFP / 제출 ATS FPL 경로 대조</b>
-    <span id="route-compare-status" class="text-[11px] font-bold"></span>
-  </div>
-  
-  <!-- 날짜 비교 결과 배너 -->
-  <div id="date-compare-banner" class="hidden rounded-lg px-2.5 py-1.5 text-xs font-medium flex items-center justify-between"></div>
-
-  <div id="route-compare-summary" class="text-xs text-slate-200"></div>
-  <div class="grid grid-cols-1 gap-2">
-    <div class="rounded-lg bg-slate-950/70 p-2">
-      <div class="text-[10px] font-bold text-sky-300 mb-1">OFP Route Data · PDF 2페이지</div>
-      <pre id="route-compare-ofp" class="text-[11px] text-slate-300 whitespace-pre-wrap break-words"></pre>
-    </div>
-    <div class="rounded-lg bg-slate-950/70 p-2">
-      <div class="text-[10px] font-bold text-emerald-300 mb-1">제출 ATS FPL · COPY OF ATS FPL 기준</div>
-      <pre id="route-compare-fpl" class="text-[11px] text-slate-300 whitespace-pre-wrap break-words"></pre>
-    </div>
-  </div>
-  <div id="route-compare-detail" class="text-[11px] text-slate-300"></div>
-  <div class="text-[10px] text-amber-200/90">※ waypoint 차이는 속도·고도 변경 지점의 차이일 수 있어 자동으로 경로 오류 처리하지 않습니다. 실제 운항 전 원문 확인이 필요합니다.</div>
-</div>
-</section>
-
+        <div id="route-summary" class="bg-slate-950/60 border border-slate-800 rounded-xl p-2.5 text-[11px] text-slate-400 mono whitespace-pre-wrap">경로 정보 없음</div>
+        <div id="diag" class="hidden bg-slate-950/60 border border-slate-800 rounded-xl p-2.5 text-[11px] text-slate-300 mono flex flex-col gap-0.5">PDF를 첨부하면 인식 단계별 결과가 표시됩니다.</div>
+        <div id="route-compare" class="hidden rounded-xl border border-violet-700/60 bg-violet-950/20 p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap"><b class="text-sm text-violet-200">⇄ OFP / 제출 ATS FPL 경로 대조</b><span id="route-compare-status" class="text-[11px] font-bold"></span></div>
+          <div id="route-compare-summary" class="text-xs text-slate-200"></div>
+          <div class="grid grid-cols-1 gap-2">
+            <div class="rounded-lg bg-slate-950/70 p-2"><div class="text-[10px] font-bold text-sky-300 mb-1">OFP Route Data · PDF 2페이지</div><pre id="route-compare-ofp" class="text-[11px] text-slate-300 whitespace-pre-wrap break-words"></pre></div>
+            <div class="rounded-lg bg-slate-950/70 p-2"><div class="text-[10px] font-bold text-emerald-300 mb-1">제출 ATS FPL · COPY OF ATS FPL 기준</div><pre id="route-compare-fpl" class="text-[11px] text-slate-300 whitespace-pre-wrap break-words"></pre></div>
+          </div>
+          <div id="route-compare-detail" class="text-[11px] text-slate-300"></div>
+          <div class="text-[10px] text-amber-200/90">※ waypoint 차이는 속도·고도 변경 지점의 차이일 수 있어 자동으로 경로 오류 처리하지 않습니다. 실제 운항 전 원문 확인이 필요합니다.</div>
+        </div>
+      </section>
 
       <!-- 2. Flight Information -->
       <section id="sec-flt" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-col gap-3">
@@ -3480,24 +3445,35 @@ svg.leaflet-image-layer.leaflet-interactive path {
       const onlyInOfp = fixesA.filter((x,i) => !fixesB.includes(x) || fixesA.indexOf(x) !== i);
       return { sameAirways, sameFixes, onlyInFpl:[...new Set(onlyInFpl)], onlyInOfp:[...new Set(onlyInOfp)], a, b };
     }
+    // 두 경로의 순서까지 비교해 서로 대응하지 않는 토큰의 위치를 구한다.
+    function routeCompareUnmatchedIndexes(a, b) {
+      const rows = a.length + 1, cols = b.length + 1;
+      const dp = Array.from({ length: rows }, () => Array(cols).fill(0));
+      for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--)
+        dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      const matchedA = new Set(), matchedB = new Set();
+      let i = 0, j = 0;
+      while (i < a.length && j < b.length) {
+        if (a[i] === b[j]) { matchedA.add(i++); matchedB.add(j++); }
+        else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++;
+      }
+      return { a: a.map((_, k) => !matchedA.has(k)), b: b.map((_, k) => !matchedB.has(k)) };
+    }
+    function routeCompareHighlighted(tokens, unmatched) {
+      const safe = x => String(x).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+      return tokens.map((x, i) => unmatched[i]
+        ? '<span class="text-red-400 font-extrabold underline decoration-red-500 decoration-2">' + safe(x) + '</span>'
+        : '<span>' + safe(x) + '</span>').join(' ');
+    }
     function renderRouteCompare(page2Text, allText) {
-      window._ofpPage2RawText = String(page2Text || '');
-      window._atsFplAllRawText = String(allText || '');
-
       const panel = $('route-compare'); if (!panel) return;
       const ofp = routeCompareExtractOfp(page2Text);
       const fpl = routeCompareExtractSubmittedFpl(allText);
-      window._atsFplSubmittedRaw = String(fpl || '');
-
-      if (typeof window.runDateComparison === 'function') {
-        window.runDateComparison(page2Text, fpl || allText);
-      }
-
       const fplRoute = routeCompareGetRoute(fpl);
       panel.classList.remove('hidden');
-      $('route-compare-ofp').textContent = ofp || '2페이지에서 Route Data를 찾지 못했습니다.';
-      $('route-compare-fpl').textContent = fplRoute || '제출 ATS FPL의 경로 구간을 찾지 못했습니다.';
       if (!ofp || !fplRoute) {
+        $('route-compare-ofp').textContent = ofp || '2페이지에서 Route Data를 찾지 못했습니다.';
+        $('route-compare-fpl').textContent = fplRoute || '제출 ATS FPL의 경로 구간을 찾지 못했습니다.';
         $('route-compare-status').textContent = '추출 확인 필요';
         $('route-compare-status').className = 'text-[11px] font-bold text-amber-300';
         $('route-compare-summary').textContent = '두 경로 중 하나를 추출하지 못했습니다. PDF가 텍스트형인지, 2페이지와 제출 ATS FPL 전문이 포함되어 있는지 확인해 주세요.';
@@ -3505,19 +3481,23 @@ svg.leaflet-image-layer.leaflet-interactive path {
         return;
       }
       const d = routeCompareAnalyze(ofp, fplRoute);
-      const status = d.sameAirways && d.sameFixes ? '경로 구성 일치' : d.sameAirways ? 'waypoint 차이 · 확인 필요' : 'airway 구성 차이 · 확인 필요';
+      const same = d.sameAirways && d.sameFixes;
+      const unmatched = routeCompareUnmatchedIndexes(d.a, d.b);
+      $('route-compare-ofp').innerHTML = routeCompareHighlighted(d.a, unmatched.a);
+      $('route-compare-fpl').innerHTML = routeCompareHighlighted(d.b, unmatched.b);
+      const status = same ? '경로 구성 일치' : d.sameAirways ? 'waypoint 차이 · 확인 필요' : 'airway 구성 차이 · 확인 필요';
       $('route-compare-status').textContent = status;
-      $('route-compare-status').className = 'text-[11px] font-bold ' + (d.sameAirways && d.sameFixes ? 'text-emerald-300' : 'text-amber-300');
-      $('route-compare-summary').textContent = d.sameAirways && d.sameFixes
+      $('route-compare-status').className = 'text-[11px] font-bold ' + (same ? 'text-emerald-300' : 'text-red-400');
+      $('route-compare-summary').textContent = same
         ? 'OFP와 제출 ATS FPL은 표기 형식이 달라도 추출된 airway 및 waypoint 순서가 일치합니다.'
         : d.sameAirways
-          ? 'Airway 흐름은 일치합니다. waypoint 차이는 속도·고도 변경 지점에서 생긴 차이일 수 있으므로 자동 불일치로 확정하지 않고 확인 대상으로 표시합니다.'
-          : 'Airway 흐름에도 차이가 있습니다. 단순 표기 차이인지 실제 경로 변경인지 원문 확인이 필요합니다.';
+          ? '빨간색은 서로 일치하지 않는 waypoint입니다. 속도·고도 변경 지점에서 생긴 차이일 수도 있으므로 실제 경로 변경인지 확인해 주세요.'
+          : '빨간색은 서로 일치하지 않는 경유지 또는 airway입니다. 실제 경로 차이인지 원문을 확인해 주세요.';
       const parts = [];
-      if (d.onlyInFpl.length) parts.push('<b class="text-amber-200">ATS FPL에만 있는 waypoint 후보:</b> ' + d.onlyInFpl.join(', '));
-      if (d.onlyInOfp.length) parts.push('<b class="text-amber-200">OFP에만 있는 waypoint 후보:</b> ' + d.onlyInOfp.join(', '));
+      if (d.onlyInFpl.length) parts.push('<b class="text-red-400">ATS FPL에만 있는 waypoint:</b> ' + d.onlyInFpl.map(x => String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))).join(', '));
+      if (d.onlyInOfp.length) parts.push('<b class="text-red-400">OFP에만 있는 waypoint:</b> ' + d.onlyInOfp.map(x => String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))).join(', '));
       if (!d.onlyInFpl.length && !d.onlyInOfp.length) parts.push('waypoint 차이 없음');
-      if (!d.sameAirways) parts.push('<div class="mt-1"><b class="text-rose-300">OFP airway:</b> ' + d.a.filter(x => /^(?:[A-Z]\d{1,4}|[A-Z]{1,2}\d{1,3})$/.test(x)).join(' ') + '<br><b class="text-rose-300">ATS FPL airway:</b> ' + d.b.filter(x => /^(?:[A-Z]\d{1,4}|[A-Z]{1,2}\d{1,3})$/.test(x)).join(' ') + '</div>');
+      if (!d.sameAirways) parts.push('<div class="mt-1"><b class="text-red-400">Airway 구성도 서로 다릅니다. 위 경로의 빨간색 항목을 확인하세요.</b></div>');
       $('route-compare-detail').innerHTML = parts.join('<br>');
     }
 
@@ -6085,12 +6065,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
         `우리 비행기는 앞으로 약 ${A.mins || B}분 후에 ${A.ko || B}에 착륙 예정입니다.`,
         `현재 공항의 날씨는 ${wxKo}, 기온은 섭씨 ${c == null ? B : c < 0 ? '영하 ' + (-c) : c}도입니다.`,
         `지금 이곳의 시각은 ${lt ? `${lt.mo}월 ${lt.d}일 ${lt.wk}, ${kh}` : `${B}월 ${B}일 ${B}요일, ${kh}`}입니다.`,
-        `스타얼라이언스 아시아나항공을 이용해 주셔서 대단히 고맙습니다.`];
+        `고맙습니다.`];
       const en = [`Ladies and gentlemen, this is the captain speaking.`,
         `We expect to land at our destination, ${A.en ? A.en + ' International Airport' : B}, in about ${A.mins || B} minutes.`,
         `The current temperature at ${A.en || B} is ${c == null ? B : c < 0 ? 'minus ' + (-c) : c} degrees Celsius, or ${f == null ? B : f < 0 ? 'minus ' + (-f) : f} degrees Fahrenheit, and it is ${wxEn}.`,
         `The current local time is ${eh}, on ${lt ? `${lt.ewk}, ${lt.emo} ${lt.d}` : `(day-of-the-week), (month) (date)`}.`,
-        `Thank you for flying with Asiana Airlines, a member of Star Alliance.`];
+        `Thank you for flying with us today.`];
       return { ko, en, lt };
     }
     function arrRender() {
@@ -8446,111 +8426,5 @@ svg.leaflet-image-layer.leaflet-interactive path {
     renderMap(false);
   </script>
 
-<script>
-    // ================= OFP 2페이지 ↔ 제출 ATS FPL 날짜(DOF) 정밀 대조 =================
-    (function () {
-      const MON_NUM = {
-        JAN: '01', FEB: '02', MAR: '03', APR: '04', MAY: '05', JUN: '06',
-        JUL: '07', AUG: '08', SEP: '09', OCT: '10', NOV: '11', DEC: '12'
-      };
-
-      // 1) OFP 2페이지 "FLIGHT RELEASE ... ON 17/NOV/26" -> "2026-11-17"
-      function parseOfpReleaseDate(text) {
-        if (!text) return null;
-        let m = text.match(/FLIGHT\s+RELEASE[\s\S]{0,200}?\bON\s+(\d{1,2})\/([A-Z]{3})\/(\d{2,4})\b/i);
-        if (!m) {
-          m = text.match(/\bON\s+(\d{1,2})\/([A-Z]{3})\/(\d{2,4})\b/i);
-        }
-        if (!m) return null;
-
-        const dd = m[1].padStart(2, '0');
-        const mm = MON_NUM[m[2].toUpperCase()];
-        if (!mm) return null;
-        const yyyy = m[3].length === 2 ? '20' + m[3] : m[3];
-        return `${yyyy}-${mm}-${dd}`;
-      }
-
-      // 2) 제출 ATS FPL 전문 "DOF/261117" -> "2026-11-17"
-      function parseFplDofDate(text) {
-        if (!text) return null;
-        const m = text.match(/\bDOF\/(\d{6}|\d{8})\b/i);
-        if (!m) return null;
-
-        const raw = m[1];
-        if (raw.length === 6) {
-          return `20${raw.slice(0, 2)}-${raw.slice(2, 4)}-${raw.slice(4, 6)}`;
-        }
-        return `${raw.slice(0, 4)}-${raw.slice(4, 6)}-${raw.slice(6, 8)}`;
-      }
-
-      // 3) UI 갱신 (초록색 MATCH / 빨간색 MISMATCH / 날짜 추출 실패)
-      function renderDofMatchUI(ofpIso, fplIso) {
-        const ofpElem = document.getElementById('ofp-dof-value');
-        const cflElem = document.getElementById('cfl-date-value');
-        const statusElem = document.getElementById('dof-match-status');
-        const bannerElem = document.getElementById('date-compare-banner');
-
-        if (ofpElem) ofpElem.textContent = ofpIso || '날짜 추출 실패';
-        if (cflElem) cflElem.textContent = fplIso || '날짜 추출 실패';
-
-        if (!ofpIso || !fplIso) {
-          if (statusElem) {
-            statusElem.className = 'inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-600';
-            statusElem.textContent = '날짜 추출 실패';
-          }
-          if (bannerElem) {
-            bannerElem.classList.remove('hidden');
-            bannerElem.className = 'rounded-lg px-2.5 py-1.5 text-xs font-bold flex items-center justify-between bg-slate-800/80 text-slate-300 border border-slate-600';
-            bannerElem.innerHTML = `<span>⚠ 날짜 추출 실패 (OFP: ${ofpIso || '미검출'} / FPL: ${fplIso || '미검출'})</span>`;
-          }
-          return;
-        }
-
-        const isMatch = (ofpIso === fplIso);
-
-        if (statusElem) {
-          statusElem.className = isMatch
-            ? 'inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-600'
-            : 'inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-rose-950 text-rose-300 border border-rose-600';
-          statusElem.textContent = isMatch ? 'MATCH' : 'MISMATCH';
-        }
-
-        if (bannerElem) {
-          bannerElem.classList.remove('hidden');
-          bannerElem.className = isMatch
-            ? 'rounded-lg px-2.5 py-1.5 text-xs font-bold flex items-center justify-between bg-emerald-950/70 text-emerald-300 border border-emerald-600'
-            : 'rounded-lg px-2.5 py-1.5 text-xs font-bold flex items-center justify-between bg-rose-950/70 text-rose-300 border border-rose-600';
-          bannerElem.innerHTML = isMatch
-            ? `<span>✓ 운항 날짜 일치 (MATCH)</span><span class="font-mono">OFP ${ofpIso} = FPL ${fplIso}</span>`
-            : `<span>✕ 운항 날짜 불일치 (MISMATCH)</span><span class="font-mono">OFP ${ofpIso} ≠ FPL ${fplIso}</span>`;
-        }
-      }
-
-      // 4) 대조 실행 함수
-      window.runDateComparison = function (explicitOfpText, explicitFplText) {
-        const ofpSource =
-          explicitOfpText ||
-          window._ofpPage2RawText ||
-          (document.getElementById('ofp-input')?.value) ||
-          '';
-
-        const fplSource =
-          explicitFplText ||
-          window._atsFplSubmittedRaw ||
-          window._atsFplAllRawText ||
-          (document.getElementById('fpl-input')?.value) ||
-          '';
-
-        const bodyText = document.body ? document.body.innerText : '';
-        const ofpIso = parseOfpReleaseDate(ofpSource) || parseOfpReleaseDate(bodyText);
-        const fplIso = parseFplDofDate(fplSource) || parseFplDofDate(bodyText);
-
-        renderDofMatchUI(ofpIso, fplIso);
-      };
-
-      document.addEventListener('input', () => setTimeout(() => window.runDateComparison(), 150));
-      document.addEventListener('change', () => setTimeout(() => window.runDateComparison(), 200));
-    })();
-  </script>
 </body>
 </html>
