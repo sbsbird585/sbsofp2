@@ -6123,7 +6123,165 @@ svg.leaflet-image-layer.leaflet-interactive path {
       ov.querySelectorAll('[data-arr-in]').forEach(i => { i.value = arr[i.dataset.arrIn] ?? ''; });
       const w = flightWindow(); ov.querySelector('[data-arr-eta]').textContent = w ? `ETA ${new Date(w.eta).toISOString().slice(11, 16)}Z` : 'ETA 정보 없음';
     }
+
     document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-arr-open]')) openArrival(); });
+    document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-wel-open]')) openWelcome(); });
+    document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-pa-open]')) openPaTest(); });
+
+    // ===================== PA 테스트 (1.1 PA TEST) =====================
+    function openPaTest() {
+      const ko = [
+        '저는 기장입니다.',
+        '기내 음향상태 점검을 위한 PA TEST 방송입니다.',
+        '사무장께서는 Monitoring 결과를 Cockpit 으로 알려 주시기 바랍니다.'
+      ];
+      const en = [
+        'This is the captain speaking.',
+        'This is a PA Test from the cockpit.',
+        'Purser, please report the PA test result.'
+      ];
+      let ov = $('pa-overlay');
+      if (!ov) {
+        ov = document.createElement('div');
+        ov.id = 'pa-overlay';
+        ov.className = 'fixed inset-0 z-[10000] bg-slate-950 flex flex-col';
+        const line = (t, lang) => `<div class="flex gap-2 items-start py-1.5 border-t border-dashed border-slate-200 first:border-0"><button type="button" data-pa-say="${lang}" data-pa-t="${esc(t)}" class="shrink-0 w-8 h-7 rounded-md border border-sky-300 bg-sky-100 text-[14px]" style="color:#0369a1">🔊</button><div style="color:${lang === 'en-US' ? '#0c4a6e' : '#111827'};font-weight:${lang === 'en-US' ? 600 : 500};font-size:16px;line-height:1.45">${esc(t)}</div></div>`;
+        ov.innerHTML = `<div class="flex items-center gap-2 flex-wrap px-3 py-2 border-b border-slate-700 bg-slate-900"><span class="font-bold text-white">🎙️ PA 테스트 (1.1 PA TEST)</span><span class="ml-auto flex gap-1.5"><button type="button" data-pa="copy" class="px-2.5 py-1.5 rounded-lg bg-sky-700 text-[12px] font-bold text-white">📋 복사</button><button type="button" data-pa="close" class="px-2.5 py-1.5 rounded-lg bg-rose-700 text-[12px] font-bold text-white">닫기 ✕</button></span></div>
+          <div class="flex-1 overflow-auto p-3 sm:p-5"><div class="mx-auto max-w-3xl flex flex-col gap-3">
+            <div class="rounded-xl bg-white p-4 shadow-xl">
+              <div style="font-size:12px;font-weight:700;color:#64748b;margin-bottom:4px">한국어</div>
+              ${ko.map(t => line(t, 'ko-KR')).join('')}
+              <div style="font-size:12px;font-weight:700;color:#64748b;margin:12px 0 4px">English</div>
+              ${en.map(t => line(t, 'en-US')).join('')}
+            </div>
+          </div></div>`;
+        document.body.appendChild(ov);
+        ov.addEventListener('click', e => {
+          const b = e.target.closest('[data-pa]'), sy = e.target.closest('[data-pa-say]');
+          if (sy) { jbSpeak(sy.dataset.paT, sy.dataset.paSay); return; }
+          if (!b) return;
+          if (b.dataset.pa === 'close') { ov.style.display = 'none'; try { speechSynthesis.cancel(); } catch (_) { } }
+          else if (b.dataset.pa === 'copy') {
+            const t = ko.join('\n') + '\n\n' + en.join('\n');
+            (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => showToast('복사했습니다'), () => showToast('복사하지 못했습니다'));
+          }
+        });
+      }
+      ov.style.display = 'flex';
+    }
+
+    // ===================== 출발 방송 (1.2 WELCOME) =====================
+    let wel = null;
+    function welAuto() {
+      const dest = (typeof info !== 'undefined' && info && info.dest) || '';
+      const w = typeof flightWindow === 'function' ? flightWindow() : null;
+      let totalMin = null;
+      if (w && w.etd != null && w.eta != null && w.eta > w.etd) {
+        totalMin = Math.round((w.eta - w.etd) / 6e4);
+      } else if (typeof info !== 'undefined' && info && info.fltTime) {
+        const m = String(info.fltTime).match(/(\d{1,2})\s*[:h]\s*(\d{2})/i);
+        if (m) totalMin = (+m[1]) * 60 + (+m[2]);
+      }
+      const hours = totalMin != null ? Math.floor(totalMin / 60) : 1;
+      const minutes = totalMin != null ? totalMin % 60 : 45;
+
+      const nm = (typeof getAirportNameInfo === 'function' ? getAirportNameInfo(dest) : null) || {};
+      const enRaw = String(nm.en || (typeof AIRPORT_EN !== 'undefined' && AIRPORT_EN[dest]) || dest || '').replace(/\s*(International\s+)?Airport$/i, '').trim();
+      const koRaw = String(nm.ko || dest || '').replace(/\s*(국제)?공항$/i, '').trim();
+
+      const kstHour = new Date(w && w.etd != null ? w.etd : Date.now()).getHours();
+      const greeting = kstHour < 12 ? 'morning' : kstHour < 18 ? 'afternoon' : 'evening';
+
+      return {
+        captainKo: (wel && wel.captainKo) || '',
+        captainEn: (wel && wel.captainEn) || '',
+        greeting,
+        destKo: koRaw,
+        destEn: enRaw,
+        isIntl: true,
+        hours: String(hours),
+        minutes: String(minutes)
+      };
+    }
+    function welCompose() {
+      const W = wel, B = '＿＿';
+      const capKo = (W.captainKo || '').trim() || B;
+      const capEn = (W.captainEn || '').trim() || 'last name';
+      const destKo = (W.destKo || '').trim() || B;
+      const destEn = (W.destEn || '').trim() || B;
+      const intlKo = W.isIntl ? '국제 ' : '';
+      const intlEn = W.isIntl ? 'international ' : '';
+      const hrs = W.hours === '' ? B : W.hours;
+      const mins = W.minutes === '' ? B : W.minutes;
+      const gr = W.greeting || 'morning / afternoon / evening';
+
+      const ko = [
+        `손님 여러분, 안녕하십니까? 저는 여러분을 모시고 가는 기장 ${capKo} 입니다.`,
+        `저희 대한항공을 이용해 주셔서 대단히 고맙습니다.`,
+        `${destKo} ${intlKo}공항까지 비행시간은 ${hrs} 시간 ${mins} 분 으로 예상됩니다.`,
+        `비행 중에는 항공기가 갑자기 흔들릴 수도 있으니, 자리에 앉아 계실 때에는 항상 좌석벨트를 매주시기 바랍니다.`,
+        `저는 여러분을 안전하게 모시기 위해 최선을 다하겠습니다. 고맙습니다.`
+      ];
+      const en = [
+        `Good ${gr}, ladies and gentlemen.`,
+        `This is captain ${capEn} speaking.`,
+        `Welcome aboard Korean Air.`,
+        `This flight is bound for ${destEn} ${intlEn}airport and our flight time is ${hrs} hour(s) and ${mins} minutes.`,
+        `For your safety, keep your seatbelts fastened while you are seated.`,
+        `Thank you for choosing Korean air. Please enjoy your flight.`
+      ];
+      return { ko, en };
+    }
+    function welRender() {
+      const ov = $('wel-overlay'); if (!ov || !wel) return;
+      const C = welCompose();
+      const line = (t, lang) => `<div class="flex gap-2 items-start py-1.5 border-t border-dashed border-slate-200 first:border-0"><button type="button" data-wel-say="${lang}" data-wel-t="${esc(t)}" class="shrink-0 w-8 h-7 rounded-md border border-sky-300 bg-sky-100 text-[14px]" style="color:#0369a1">🔊</button><div style="color:${lang === 'en-US' ? '#0c4a6e' : '#111827'};font-weight:${lang === 'en-US' ? 600 : 500};font-size:16px;line-height:1.45">${esc(t)}</div></div>`;
+      ov.querySelector('[data-wel-doc]').innerHTML = `<div style="font-size:12px;font-weight:700;color:#64748b;margin-bottom:4px">한국어</div>${C.ko.map(t => line(t, 'ko-KR')).join('')}<div style="font-size:12px;font-weight:700;color:#64748b;margin:12px 0 4px">English</div>${C.en.map(t => line(t, 'en-US')).join('')}`;
+      ov.querySelector('[data-wel-in="captainKo"]').value = wel.captainKo;
+      ov.querySelector('[data-wel-in="captainEn"]').value = wel.captainEn;
+      ov.querySelector('[data-wel-in="destKo"]').value = wel.destKo;
+      ov.querySelector('[data-wel-in="destEn"]').value = wel.destEn;
+      ov.querySelector('[data-wel-greet]').value = wel.greeting;
+      ov.querySelector('[data-wel-intl]').checked = !!wel.isIntl;
+      ov.querySelector('[data-wel-hours]').value = wel.hours;
+      ov.querySelector('[data-wel-mins]').value = wel.minutes;
+    }
+    function openWelcome() {
+      wel = welAuto();
+      let ov = $('wel-overlay');
+      if (!ov) {
+        ov = document.createElement('div'); ov.id = 'wel-overlay'; ov.className = 'fixed inset-0 z-[10000] bg-slate-950 flex flex-col';
+        ov.innerHTML = `<div class="flex items-center gap-2 flex-wrap px-3 py-2 border-b border-slate-700 bg-slate-900"><span class="font-bold text-white">📢 출발 방송 (1.2 WELCOME)</span><span class="ml-auto flex gap-1.5"><button type="button" data-wel="copy" class="px-2.5 py-1.5 rounded-lg bg-sky-700 text-[12px] font-bold text-white">📋 복사</button><button type="button" data-wel="close" class="px-2.5 py-1.5 rounded-lg bg-rose-700 text-[12px] font-bold text-white">닫기 ✕</button></span></div>
+          <div class="flex-1 overflow-auto p-3 sm:p-5"><div class="mx-auto max-w-3xl flex flex-col gap-3">
+            <div class="rounded-xl border border-slate-700 bg-slate-900 p-3 flex flex-col gap-2 text-[13px] text-slate-200">
+              <div class="flex items-center gap-2 flex-wrap"><label>기장 <input data-wel-in="captainKo" placeholder="성함" class="w-28 bg-slate-950 border border-slate-600 rounded px-1.5 py-1"></label><label>Last name <input data-wel-in="captainEn" placeholder="last name" class="w-32 bg-slate-950 border border-slate-600 rounded px-1.5 py-1"></label><label>인사 <select data-wel-greet class="bg-slate-950 border border-slate-600 rounded px-1.5 py-1"><option value="morning">morning</option><option value="afternoon">afternoon</option><option value="evening">evening</option></select></label></div>
+              <div class="flex items-center gap-2 flex-wrap"><label>공항 <input data-wel-in="destKo" class="w-40 bg-slate-950 border border-slate-600 rounded px-1.5 py-1"></label><label>English <input data-wel-in="destEn" class="w-40 bg-slate-950 border border-slate-600 rounded px-1.5 py-1"></label><label class="inline-flex items-center gap-1"><input type="checkbox" data-wel-intl> 국제공항</label></div>
+              <div class="flex items-center gap-2 flex-wrap"><label>비행시간 <input data-wel-hours type="number" min="0" max="24" class="w-16 bg-slate-950 border border-slate-600 rounded px-1.5 py-1 mono"> 시간</label><label><input data-wel-mins type="number" min="0" max="59" class="w-16 bg-slate-950 border border-slate-600 rounded px-1.5 py-1 mono"> 분</label></div>
+            </div>
+            <div data-wel-doc class="rounded-xl bg-white p-4 shadow-xl"></div>
+          </div></div>`;
+        document.body.appendChild(ov);
+        ov.addEventListener('click', e => {
+          const b = e.target.closest('[data-wel]'), sy = e.target.closest('[data-wel-say]');
+          if (sy) { jbSpeak(sy.dataset.welT, sy.dataset.welSay); return; }
+          if (!b) return;
+          if (b.dataset.wel === 'close') { ov.style.display = 'none'; try { speechSynthesis.cancel(); } catch (_) { } }
+          else if (b.dataset.wel === 'copy') { const C = welCompose(); const t = C.ko.join('\n') + '\n\n' + C.en.join('\n'); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => showToast('복사했습니다'), () => showToast('복사하지 못했습니다')); }
+        });
+        ov.addEventListener('input', e => {
+          const i = e.target.closest('[data-wel-in]');
+          if (i) { wel[i.dataset.welIn] = i.value; welRender(); return; }
+          if (e.target.matches('[data-wel-hours]')) { wel.hours = e.target.value; welRender(); }
+          else if (e.target.matches('[data-wel-mins]')) { wel.minutes = e.target.value; welRender(); }
+        });
+        ov.addEventListener('change', e => {
+          if (e.target.matches('[data-wel-greet]')) { wel.greeting = e.target.value; welRender(); }
+          else if (e.target.matches('[data-wel-intl]')) { wel.isIntl = e.target.checked; welRender(); }
+        });
+      }
+      ov.style.display = 'flex';
+      welRender();
+    }
     // ===== 🥶 Cold Temperature 고도보정 계산기 (FOM 4.4.2.2 · 4-48~4-52) =====
     (function () {
       const TBL = {
@@ -7080,9 +7238,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
           ${tile('예약 현황', pax ? `${pax.f + pax.c + pax.y}명` : '--', pax ? `F ${pax.f}/${pax.fc} · C ${pax.c}/${pax.cc} · Y ${pax.y}/${pax.yc}` : (pdfFlt ? 'OFP에 예약 정보 없음' : ''), 'text-emerald-300')}
           ${tile('RAMP OUT', fuelTxt(p.ramp), '')}
         </div>
-        <div class="grid grid-cols-[2fr_1fr] gap-2"><button type="button" data-jb-open class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg">📝 JOINT BRIEF 생성</button><button type="button" data-arr-open class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm shadow-lg">📢 도착 방송</button></div>
+<div class="grid grid-cols-2 sm:grid-cols-[2fr_1fr_1fr_1fr] gap-2"><button type="button" data-jb-open class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg">📝 JOINT BRIEF 생성</button><button type="button" data-pa-open class="w-full py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm shadow-lg">🎙️ PA 테스트</button><button type="button" data-wel-open class="w-full py-2.5 rounded-xl bg-cyan-700 hover:bg-cyan-600 text-white font-bold text-sm shadow-lg">📢 출발 방송</button><button type="button" data-arr-open class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm shadow-lg">🛬 도착 방송</button></div>
+
       </div>`;
       try { renderAcLive(); } catch (e) { }
+
       try { renderStands(); maybeFetchStands(); } catch (e) { console.warn(e); }
       try { renderCrew(); } catch (e) { console.warn(e); }
     }
