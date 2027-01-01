@@ -6065,12 +6065,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
         `우리 비행기는 앞으로 약 ${A.mins || B}분 후에 ${A.ko || B}에 착륙 예정입니다.`,
         `현재 공항의 날씨는 ${wxKo}, 기온은 섭씨 ${c == null ? B : c < 0 ? '영하 ' + (-c) : c}도입니다.`,
         `지금 이곳의 시각은 ${lt ? `${lt.mo}월 ${lt.d}일 ${lt.wk}, ${kh}` : `${B}월 ${B}일 ${B}요일, ${kh}`}입니다.`,
-        `스타얼라이언스 아시아나항공을 이용해 주셔서 대단히 고맙습니다.`];
+        `고맙습니다.`];
       const en = [`Ladies and gentlemen, this is the captain speaking.`,
         `We expect to land at our destination, ${A.en ? A.en + ' International Airport' : B}, in about ${A.mins || B} minutes.`,
         `The current temperature at ${A.en || B} is ${c == null ? B : c < 0 ? 'minus ' + (-c) : c} degrees Celsius, or ${f == null ? B : f < 0 ? 'minus ' + (-f) : f} degrees Fahrenheit, and it is ${wxEn}.`,
         `The current local time is ${eh}, on ${lt ? `${lt.ewk}, ${lt.emo} ${lt.d}` : `(day-of-the-week), (month) (date)`}.`,
-        `Thank you for flying with Asiana Airlines, a member of Star Alliance.`];
+        `Thank you for flying with us today.`];
       return { ko, en, lt };
     }
     function arrRender() {
